@@ -1,0 +1,36 @@
+Here are the exact commands you can copy and paste into your terminal whenever you want to rebuild, deploy, and run the portal in the future.
+
+### 1. Build and Deploy
+If you ever make changes to the `.java` files, `.jsp` files, or `.css` and want to compile them into your server:
+
+```bash
+# Navigate to the project directory
+cd /home/anjali/tf/javapbl/LogicalBuildingPortal
+
+# Build the project using Maven and copy the WAR file to Tomcat
+mvn clean package -DskipTests && cp target/LogicalBuildingPortal.war /home/anjali/tf/javapbl/tomcat/webapps/
+```
+
+### 2. Start the Server
+To fire up the Apache Tomcat server to host the web portal locally:
+
+```bash
+# Navigate to the Tomcat binaries directory
+cd /home/anjali/tf/javapbl/tomcat/bin
+
+# Start the server (it will run in the background)
+./startup.sh
+```
+
+*(Note: Once the server is started, wait a few seconds and then go to `http://localhost:8080/LogicalBuildingPortal/` in your browser).*
+
+### 3. Stop the Server
+When you are done testing and want to shut down the server to free up the terminal ports:
+
+```bash
+# Navigate back to the Tomcat binaries directory
+cd /home/anjali/tf/javapbl/tomcat/bin
+
+# Stop the server
+./shutdown.sh
+```
